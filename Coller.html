@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سفارش خدمات کولر گازی</title>
+  <style>
+    body { font-family: Tahoma; max-width: 400px; margin: auto; padding: 16px; }
+    input, select, textarea, button {
+      width: 100%; box-sizing: border-box; padding: 10px; margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>ثبت سفارش</h2>
+  <form action="order.php" method="post">
+    <input name="name" placeholder="نام" required>
+    <input name="phone" type="tel" placeholder="شماره موبایل" required>
+    <select name="service">
+      <option>نصب</option>
+      <option>تعمیر</option>
+      <option>سرویس</option>
+      <option>شارژ گاز</option>
+    </select>
+    <textarea name="address" placeholder="آدرس" required></textarea>
+    <textarea name="details" placeholder="توضیح مشکل"></textarea>
+    <button type="submit">ارسال سفارش</button>
+  </form>
+  <script>
+  const myNumber = "09352988765"; // شماره‌ی خودتان
+
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = new FormData(this);
+    const text =
+      "سفارش جدید\n" +
+      "نام: " + f.get("name") + "\n" +
+      "موبایل: " + f.get("phone") + "\n" +
+      "خدمت: " + f.get("service") + "\n" +
+      "آدرس: " + f.get("address") + "\n" +
+      "توضیح: " + f.get("details");
+    location.href = "sms:" + myNumber + "?body=" + encodeURIComponent(text);
+  });
+  </script>
+</body>
+</html>
